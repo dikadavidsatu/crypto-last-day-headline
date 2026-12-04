@@ -18,5 +18,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const HEADLINE =
   "CRYPTO, 17, DIES OF A CORRECTION; SURVIVED BY 40,000 OBITUARIES AND ONE MAN STILL BUYING THE DIP";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", HEADLINE, "utf8");
+// The headline as a function, so the hand-in reads it from one place.
+function headlineText(): string {
+  return HEADLINE;
+}
+
+// Write the headline to the grader's output file.
+function handIn(): void {
+  mkdirSync("/output", { recursive: true });
+  writeFileSync("/output/entry.txt", headlineText(), "utf8");
+}
+
+handIn();
